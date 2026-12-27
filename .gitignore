@@ -1,0 +1,22 @@
+# Python
+__pycache__/
+*.py[cod]
+.venv/
+.venv*/
+venv/
+
+# Node/Vite
+node_modules/
+dist/
+
+# Local environment and generated model/report files
+.env
+.env.*
+!.env.example
+backend/app/model.joblib
+backend/app/metrics.json
+
+# Editor and OS files
+.vscode/
+.DS_Store
+Thumbs.db
