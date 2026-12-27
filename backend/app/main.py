@@ -7,6 +7,7 @@ from PIL import Image
 from fastapi import FastAPI, HTTPException, UploadFile, File
 from fastapi.middleware.cors import CORSMiddleware
 from fastapi.responses import StreamingResponse
+from fastapi.staticfiles import StaticFiles
 from pydantic import BaseModel, Field
 from reportlab.lib.pagesizes import A4
 from reportlab.pdfgen import canvas
@@ -216,3 +217,8 @@ def metrics():
         "dataset": "backend/data/synthetic_jobs.csv",
         "warning": "Synthetic-data metrics are educational and do not represent real-world performance."
     }
+
+
+FRONTEND_DIST = BASE_DIR.parent.parent / "frontend" / "dist"
+if FRONTEND_DIST.is_dir():
+    app.mount("/", StaticFiles(directory=FRONTEND_DIST, html=True), name="frontend")

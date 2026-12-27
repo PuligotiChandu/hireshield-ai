@@ -3,7 +3,7 @@ import { createRoot } from 'react-dom/client'
 import { ShieldCheck, Search, AlertTriangle, Link2, FileText, Activity, LockKeyhole, ArrowUpRight, Upload, Download, Image } from 'lucide-react'
 import './style.css'
 
-const API = 'http://127.0.0.1:8000'
+const API = import.meta.env.VITE_API_URL || (import.meta.env.DEV ? 'http://127.0.0.1:8000' : '')
 const samples = [
   {
     label: 'Upfront payment example',

@@ -58,6 +58,17 @@ OCR availability is the only server-side external requirement added for image an
 Analysis results can be downloaded as a PDF report from the frontend.
 The frontend can also download a PNG summary of the analysis results.
 
+## Deploy as a public website
+This repository includes a Dockerfile and Render Blueprint for hosting the frontend
+and API together under one public URL. Create a Blueprint in Render from this GitHub
+repository and deploy the `hireshield-ai` service. The container includes Tesseract
+OCR for scanned PDFs and images. The frontend keeps using the local API automatically
+in development and uses the same-origin API when deployed.
+
+On Render's free service tier, the service may spin down while idle and take a little
+time to respond to the first request after inactivity. Uploaded content is processed
+in memory and is not saved by this demo.
+
 ## Responsible use
 - Scores are heuristic prioritisation scores, not calibrated fraud probabilities.
 - Rules may produce false positives and false negatives.
